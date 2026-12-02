@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDS | Student Task Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Registration -->
+    <section id="registrationPage" class="page active">
+      <div class="brand">MDS</div>
+      <div class="form-card">
+        <div class="form-heading">
+          <span class="badge">MDS STUDENT PORTAL</span>
+          <h1>Student Registration</h1>
+          <p>Create your profile to access the task dashboard.</p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" type="text" placeholder="Enter full name">
+              <small id="nameError"></small>
+            </div>
+
+            <div class="field">
+              <label for="studentId">Student ID</label>
+              <input id="studentId" type="text" placeholder="MDS2026">
+              <small id="studentIdError"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" type="email" placeholder="student@example.com">
+              <small id="emailError"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" maxlength="10" placeholder="10-digit number">
+              <small id="phoneError"></small>
+            </div>
+
+            <div class="field">
+              <label for="department">Department</label>
+              <select id="department">
+                <option value="">Select department</option>
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+                <option>Electronics</option>
+                <option>Artificial Intelligence</option>
+              </select>
+              <small id="departmentError"></small>
+            </div>
+
+            <div class="field">
+              <label for="year">Year</label>
+              <select id="year">
+                <option value="">Select year</option>
+                <option>I Year</option>
+                <option>II Year</option>
+                <option>III Year</option>
+                <option>IV Year</option>
+              </select>
+              <small id="yearError"></small>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" placeholder="Create a strong password">
+              <small id="passwordError"></small>
+              <div class="strength"><span id="strengthBar"></span></div>
+              <div id="strengthText" class="strength-text"></div>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" type="password" placeholder="Re-enter password">
+              <small id="confirmPasswordError"></small>
+            </div>
+          </div>
+
+          <button class="primary-btn" type="submit">Register & Open Dashboard</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboardPage" class="page">
+      <header class="topbar">
+        <div>
+          <div class="brand small-brand">MDS</div>
+          <span class="portal-label">STUDENT TASK PORTAL</span>
+        </div>
+        <button id="logoutBtn" class="outline-btn">Logout</button>
+      </header>
+
+      <main class="dashboard">
+        <div id="successMessage" class="success-message">
+          <div class="success-icon">✓</div>
+          <div>
+            <strong>Registration Successful!</strong>
+            <span>Welcome to your MDS Student Dashboard.</span>
+          </div>
+          <button id="closeSuccess" aria-label="Close">×</button>
+        </div>
+
+        <section class="welcome-card">
+          <div>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h2 id="welcomeName">Student</h2>
+            <p id="studentMeta">Student information</p>
+          </div>
+          <div class="profile-chip" id="profileInitial">S</div>
+        </section>
+
+        <section class="stats">
+          <div class="stat-card">
+            <span>Total Tasks</span>
+            <strong id="totalTasks">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Completed</span>
+            <strong id="completedTasks">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Pending</span>
+            <strong id="pendingTasks">0</strong>
+          </div>
+        </section>
+
+        <section class="todo-card">
+          <div class="todo-header">
+            <div>
+              <p class="eyebrow">TASK MANAGEMENT</p>
+              <h2>My To-Do List</h2>
+            </div>
+            <div class="filters">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="pending">Pending</button>
+              <button class="filter" data-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <div class="add-task">
+            <input id="taskInput" type="text" placeholder="Enter a student task...">
+            <select id="prioritySelect">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <button id="addTaskBtn" class="primary-btn">+ Add Task</button>
+          </div>
+          <p id="taskError" class="task-error"></p>
+
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="Search tasks...">
+          </div>
+
+          <ul id="taskList" class="task-list"></ul>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">✓</div>
+            <h3>No tasks yet</h3>
+            <p>Add your first academic task above.</p>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
